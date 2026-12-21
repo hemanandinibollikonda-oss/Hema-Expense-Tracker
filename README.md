@@ -1,5 +1,9 @@
 # 💜 Hema Expense Tracker
+## 🌐 Live Demo
 
+🚀 **Try Hema Expense Tracker here:**
+
+https://hema-personal-expense-tracker.streamlit.app/
 A personal expense management web application built using Python, Streamlit, and Firebase.
 
 ## 🌟 Features
