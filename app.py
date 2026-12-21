@@ -53,7 +53,8 @@ def get_user():
         return
 
     refresh_token = cookie_manager.get(cookie="firebase_refresh")
-
+    if refresh_token is None:
+        st.stop()
     if refresh_token:
         try:
             user = refresh_user(refresh_token)
