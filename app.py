@@ -163,7 +163,13 @@ def format_date(value):
 
 # MAIN APP
 try:
+    st.write(
+        "Refresh Cookie Found:",
+        bool(cookie_manager.get("firebase_refresh"))
+    )
+
     get_user()
+
     st.write("Debug User ID:", st.session_state.uid)
     records = get_expenses()
 
