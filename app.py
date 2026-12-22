@@ -52,7 +52,14 @@ def get_user():
     if "uid" in st.session_state and "token" in st.session_state:
         return
 
-    refresh_token = cookie_manager.get(cookie="firebase_refresh")
+    cookies = cookie_manager.get_all()
+
+    # Wait until the browser cookie manager is initialized
+    if cookies is None:
+        st.info("Loading your saved session...")
+        st.stop()
+
+    refresh_token = cookies.get("firebase_refresh")
 
     if refresh_token:
         try:
@@ -73,10 +80,12 @@ def get_user():
         cookie_manager.set(
             "firebase_refresh",
             new_refresh_token,
-            expires_at=datetime.now() + timedelta(days=365)
+            path="/",
+            same_site="lax",
+            secure=True,
+            expires_at=datetime.now() + timedelta(days=365),
+            key="save_firebase_refresh"
         )
-
-
 def headers():
     return {
         "Authorization": f"Bearer {st.session_state.token}",
