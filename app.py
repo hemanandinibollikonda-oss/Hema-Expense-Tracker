@@ -90,6 +90,8 @@ def get_user():
             expires_at=datetime.now() + timedelta(days=365),
             key="save_firebase_refresh"
         )
+    st.write("Debug User ID:", st.session_state.uid)
+    st.write("Refresh Cookie Found:", bool(new_refresh_token))
 def headers():
     return {
         "Authorization": f"Bearer {st.session_state.token}",
