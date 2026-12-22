@@ -155,7 +155,7 @@ def format_date(value):
 # MAIN APP
 try:
     get_user()
-
+    st.write("Debug User ID:", st.session_state.uid)
     records = get_expenses()
 
     df = pd.DataFrame(records)
