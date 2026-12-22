@@ -222,7 +222,7 @@ try:
     get_user()
 
     # TEMPORARY DEBUG INFORMATION
-    st.write("Debug User ID:", st.session_state.uid)
+    
 
     records = get_expenses()
 
