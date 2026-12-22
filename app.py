@@ -23,7 +23,11 @@ BASE_URL = (
     f"{PROJECT_ID}/databases/(default)/documents"
 )
 
-cookie_manager = stx.CookieManager(key="expense_cookies")
+@st.fragment
+def get_cookie_manager():
+    return stx.CookieManager()
+
+cookie_manager = get_cookie_manager()
 
 
 # FIREBASE AUTHENTICATION
@@ -170,7 +174,7 @@ try:
 
     get_user()
 
-    st.write("Debug User ID:", st.session_state.uid)
+    
     records = get_expenses()
 
     df = pd.DataFrame(records)
